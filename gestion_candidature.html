@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Candidats</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.1; }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+            background: rgba(52, 152, 219, 0.1);
+            border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            padding: 40px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        th i {
+            margin-right: 8px;
+            opacity: 0.8;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #ecf0f1;
+            transition: background-color 0.3s ease;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #f8f9fa;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cv-link, .action-btn, .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-right: 5px;
+        }
+
+        .cv-link {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .cv-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+        }
+
+        .accept-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+
+        .accept-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(39, 174, 96, 0.4);
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        .reject-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .reject-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(142, 68, 173, 0.4);
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .cv-link i, .action-btn i, .contact-btn i {
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+
+        .no-cv {
+            color: #e74c3c;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+        }
+
+        .no-cv i {
+            margin-right: 6px;
+            opacity: 0.7;
+        }
+
+        .email {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .phone {
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        .motivation-letter {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #555;
+        }
+
+        .status-accepted {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .no-candidates {
+            text-align: center;
+            padding: 60px;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        .no-candidates i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .filter-bar {
+            padding: 30px 40px 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: 2px solid #ecf0f1;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .table-container {
+                padding: 20px;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+            
+            .filter-bar {
+                padding: 20px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <!-- En-tête -->
+        <div class="header">
+            <h1><i class="fas fa-users"></i> Gestion des Candidatures</h1>
+            <div class="subtitle">Tableau de bord des candidats</div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalCandidates">0</div>
+                <div class="stat-label">Total Candidats</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="withCV">0</div>
+                <div class="stat-label">Avec CV</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="withMotivation">0</div>
+                <div class="stat-label">Avec Lettre</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="acceptedCandidates">0</div>
+                <div class="stat-label">Candidats Acceptés</div>
+            </div>
+        </div>
+
+        <!-- Barre de filtres -->
+        <div class="filter-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Rechercher un candidat...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+
+        <!-- Tableau -->
+        <div class="table-container">
+            <table id="candidatesTable">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-user"></i>Nom Complet</th>
+                        <th><i class="fas fa-file-pdf"></i>CV</th>
+                        <th><i class="fas fa-envelope"></i>Email</th>
+                        <th><i class="fas fa-phone"></i>Téléphone</th>
+                        <th><i class="fas fa-file-alt"></i>Lettre de Motivation</th>
+                        <th><i class="fas fa-info-circle"></i>Statut</th>
+                        <th><i class="fas fa-cog"></i>Actions</th>
+                        <th><i class="fas fa-envelope-open-text"></i>Contacter</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for candidat in candidats %}
+                    <tr class="candidate-row">
+                        <td class="candidate-name">{{ candidat.full_name }} (ID: {{ candidat.id|default:"Pas d'ID" }})</td>
+                        <td>
+                            {% if candidat.cv %}
+                                <a href="#" class="cv-link" data-url="{{ candidat.cv.url }}">
+                                    <i class="fas fa-download"></i>
+                                    Télécharger
+                                </a>
+                            {% else %}
+                                <span class="no-cv">
+                                    <i class="fas fa-times-circle"></i>
+                                    Aucun CV
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td class="email">{{ candidat.email }}</td>
+                        <td class="phone">{{ candidat.phone }}</td>
+                        <td class="motivation-letter" title="{{ candidat.motivation_letter|default:'Aucune lettre' }}">
+                            {{ candidat.motivation_letter|default:"Aucune lettre" }}
+                        </td>
+                        <td class="status-{{ candidat.status|lower }}">{{ candidat.get_status_display }}</td>
+                        <td>
+                            {% if candidat.status == 'PENDING' %}
+                                <a href="{% url 'accept_candidat' candidat.id %}" class="action-btn accept-btn">
+                                    <i class="fas fa-check"></i>Accepter
+                                </a>
+                                <a href="{% url 'reject_candidat' candidat.id %}" class="action-btn reject-btn">
+                                    <i class="fas fa-times"></i>Rejeter
+                                </a>
+                            {% else %}
+                                <span class="no-action">Action effectuée</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if candidat.email %}
+                                <a href="mailto:{{ candidat.email }}?subject=Candidature&body=Bonjour%20{{ candidat.full_name }},%0D%0A%0D%0ANous%20vous%20contactons%20au%20sujet%20de%20votre%20candidature." class="contact-btn">
+                                    <i class="fas fa-envelope"></i>Contacter
+                                </a>
+                            {% else %}
+                                <span class="no-cv">
+                                    <i class="fas fa-times-circle"></i>Aucun e-mail
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="no-candidates">
+                            <div>
+                                <i class="fas fa-inbox"></i>
+                                <div>Aucun candidat trouvé pour le moment</div>
+                                <small>Les candidatures apparaîtront ici dès qu'elles seront soumises</small>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour mettre à jour les statistiques
+        function updateStats() {
+            const rows = document.querySelectorAll('.candidate-row');
+            const totalCandidates = rows.length;
+            
+            let withCV = 0;
+            let withMotivation = 0;
+            let acceptedCandidates = 0;
+            
+            rows.forEach(row => {
+                const cvCell = row.cells[1];
+                const motivationCell = row.cells[4];
+                const statusCell = row.cells[5];
+                
+                if (cvCell.querySelector('.cv-link')) {
+                    withCV++;
+                }
+                
+                if (motivationCell.textContent.trim() !== 'Aucune lettre') {
+                    withMotivation++;
+                }
+                
+                if (statusCell.textContent.trim() === 'Accepté') {
+                    acceptedCandidates++;
+                }
+            });
+            
+            // Animation des compteurs
+            animateCounter('totalCandidates', totalCandidates);
+            animateCounter('withCV', withCV);
+            animateCounter('withMotivation', withMotivation);
+            animateCounter('acceptedCandidates', acceptedCandidates);
+        }
+        
+        // Animation des compteurs
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const duration = 1000;
+            const startTime = performance.now();
+            
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const currentValue = Math.floor(startValue + (targetValue - startValue) * progress);
+                
+                element.textContent = currentValue;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        }
+        
+        // Fonction de recherche
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const table = document.getElementById('candidatesTable');
+            const rows = table.querySelectorAll('tbody tr:not(:last-child)');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Gestion du téléchargement des CV
+        function setupCVLinks() {
+            const cvLinks = document.querySelectorAll('.cv-link');
+            
+            cvLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const url = this.getAttribute('data-url');
+                    
+                    if (url) {
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = url.split('/').pop();
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                    } else {
+                        alert("Aucun CV disponible pour ce candidat.");
+                    }
+                });
+            });
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            setupSearch();
+            setupCVLinks();
+        });
+    </script>
+</body>
+</html>

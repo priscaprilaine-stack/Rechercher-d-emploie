@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de l'Offre d'Emploi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .details {
+            padding: 40px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: "▶";
+            color: #667eea;
+            font-size: 0.8em;
+        }
+
+        .section p {
+            color: #34495e;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .section p strong {
+            color: #2c3e50;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(241, 196, 15, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+
+            .details {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ job_offer.job_title }}</h1>
+            <p>{{ job_offer.company_name }} - {{ job_offer.location }}</p>
+        </div>
+
+        <div class="details">
+            <!-- Informations Générales -->
+            <div class="section">
+                <h2>Informations Générales</h2>
+                <p><strong>Intitulé du poste :</strong> {{ job_offer.job_title }}</p>
+                <p><strong>Type de contrat :</strong> {{ job_offer.get_contract_type_display }}</p>
+                <p><strong>Lieu de travail :</strong> {{ job_offer.location }}</p>
+                <p><strong>Nom de l'entreprise :</strong> {{ job_offer.company_name }}</p>
+                {% if job_offer.sector %}
+                    <p><strong>Secteur d'activité :</strong> {{ job_offer.sector }}</p>
+                {% endif %}
+                {% if job_offer.reference %}
+                    <p><strong>Référence de l'offre :</strong> {{ job_offer.reference }}</p>
+                {% endif %}
+                {% if job_offer.company_description %}
+                    <p><strong>Description de l'entreprise :</strong> {{ job_offer.company_description }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Description du Poste -->
+            <div class="section">
+                <h2>Description du Poste</h2>
+                <p><strong>Description :</strong> {{ job_offer.job_description }}</p>
+                {% if job_offer.missions %}
+                    <p><strong>Missions et tâches :</strong> {{ job_offer.missions }}</p>
+                {% endif %}
+                {% if job_offer.context %}
+                    <p><strong>Contexte du recrutement :</strong> {{ job_offer.get_context_display }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Profil Recherché -->
+            <div class="section">
+                <h2>Profil Recherché</h2>
+                {% if job_offer.education %}
+                    <p><strong>Formation et qualifications :</strong> {{ job_offer.education }}</p>
+                {% endif %}
+                {% if job_offer.experience %}
+                    <p><strong>Expérience professionnelle :</strong> {{ job_offer.experience }}</p>
+                {% endif %}
+                {% if job_offer.hierarchy_level %}
+                    <p><strong>Niveau hiérarchique :</strong> {{ job_offer.get_hierarchy_level_display }}</p>
+                {% endif %}
+                {% if job_offer.languages %}
+                    <p><strong>Langues requises :</strong> {{ job_offer.languages }}</p>
+                {% endif %}
+                {% if job_offer.technical_skills %}
+                    <p><strong>Compétences techniques :</strong> {{ job_offer.technical_skills }}</p>
+                {% endif %}
+                {% if job_offer.soft_skills %}
+                    <p><strong>Compétences transversales :</strong> {{ job_offer.soft_skills }}</p>
+                {% endif %}
+                {% if job_offer.specific_tools %}
+                    <p><strong>Outils spécifiques :</strong> {{ job_offer.specific_tools }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Conditions de Travail -->
+            <div class="section">
+                <h2>Conditions de Travail</h2>
+                {% if job_offer.work_time %}
+                    <p><strong>Horaires de travail :</strong> {{ job_offer.get_work_time_display }}</p>
+                {% endif %}
+                {% if job_offer.remote_work %}
+                    <p><strong>Modalités de télétravail :</strong> {{ job_offer.get_remote_work_display }}</p>
+                {% endif %}
+                {% if job_offer.travel %}
+                    <p><strong>Déplacements :</strong> {{ job_offer.travel }}</p>
+                {% endif %}
+                {% if job_offer.salary %}
+                    <p><strong>Rémunération :</strong> {{ job_offer.salary }}</p>
+                {% endif %}
+                {% if job_offer.start_date %}
+                    <p><strong>Date de début :</strong> {{ job_offer.start_date }}</p>
+                {% endif %}
+                {% if job_offer.contract_duration %}
+                    <p><strong>Durée du contrat :</strong> {{ job_offer.contract_duration }}</p>
+                {% endif %}
+                {% if job_offer.benefits %}
+                    <p><strong>Avantages et bénéfices :</strong> {{ job_offer.benefits }}</p>
+                {% endif %}
+                {% if job_offer.specific_criteria %}
+                    <p><strong>Critères spécifiques :</strong> {{ job_offer.specific_criteria }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Processus de Candidature -->
+            <div class="section">
+                <h2>Processus de Candidature</h2>
+                {% if job_offer.application_method %}
+                    <p><strong>Modalités de candidature :</strong> {{ job_offer.application_method }}</p>
+                {% endif %}
+                {% if job_offer.cv_upload %}
+                    <p><strong>CV :</strong> <a href="{{ job_offer.cv_upload.url }}">Télécharger le CV</a></p>
+                {% endif %}
+                <p><strong>Email de contact :</strong> {{ job_offer.contact_email }}</p>
+                {% if job_offer.contact_name %}
+                    <p><strong>Nom du contact :</strong> {{ job_offer.contact_name }}</p>
+                {% endif %}
+                {% if job_offer.application_deadline %}
+                    <p><strong>Date limite de candidature :</strong> {{ job_offer.application_deadline }}</p>
+                {% endif %}
+                {% if job_offer.diversity %}
+                    <p><strong>Engagement diversité et inclusion :</strong> {{ job_offer.diversity }}</p>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'job_offer_list' %}" class="btn">Retour à la liste</a>
+            <a href="{% url 'job_offer_edit' pk=job_offer.pk %}" class="btn btn-edit">Modifier</a>
+            <a href="{% url 'job_offer_delete' pk=job_offer.pk %}" class="btn btn-delete">Supprimer</a>
+        </div>
+    </div>
+</body>
+</html>

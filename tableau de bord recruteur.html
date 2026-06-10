@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobConnect - Tableau de Bord Recruteur</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-gradient: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            
+            --surface: #ffffff;
+            --surface-hover: #f7fafc;
+            --border-color: rgba(226, 232, 240, 0.8);
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navigation avec effet glassmorphism */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--glass-bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--secondary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-profile span {
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section de bienvenue avec glassmorphism */
+        .welcome-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Grille d'actions principales */
+        .main-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Cards avec effet néomorphisme et glassmorphism */
+        .action-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .action-card:hover::before {
+            left: 100%;
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 2rem;
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            opacity: 0.3;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .card-content {
+            padding: 2rem;
+            background: white;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Boutons modernes avec gradients */
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Section statistiques avec glassmorphism */
+        .stats-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .stats-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 16px;
+            background: white;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-item:nth-child(1)::before { background: var(--primary-gradient); }
+        .stat-item:nth-child(2)::before { background: var(--secondary-gradient); }
+        .stat-item:nth-child(3)::before { background: var(--success-gradient); }
+        .stat-item:nth-child(4)::before { background: var(--warning-gradient); }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Listes rapides modernisées */
+        .quick-list {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .list-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item:hover {
+            background: var(--surface-hover);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-details {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .item-action {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn {
+            background: var(--success-gradient);
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .view-btn {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .view-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Modals modernisées */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        /* Formulaires modernisés */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Notifications modernisées */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 3000;
+            transform: translateX(100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 4px solid #667eea;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left-color: #4facfe;
+        }
+
+        .notification.error {
+            border-left-color: #f5576c;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideInLeft {
+            from { 
+                opacity: 0; 
+                transform: translateX(-50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .action-card {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .action-card:nth-child(1) { animation-delay: 0.1s; }
+        .action-card:nth-child(2) { animation-delay: 0.3s; }
+        .action-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .stat-item {
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.2s; }
+        .stat-item:nth-child(2) { animation-delay: 0.4s; }
+        .stat-item:nth-child(3) { animation-delay: 0.6s; }
+        .stat-item:nth-child(4) { animation-delay: 0.8s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+            }
+
+            .main-actions {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .welcome-section p {
+                font-size: 1rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-profile span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">JobConnect</div>
+            <div class="nav-profile">
+                <div class="profile-avatar">MR</div>
+                <span>Marie Rousseau</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Tableau de Bord Recruteur</h1>
+            <p>Gérez efficacement vos offres d'emploi et vos candidatures avec style</p>
+        </div>
+
+        <!-- Statistics Overview -->
+        <div class="stats-section">
+            <h2 class="stats-title">Vue d'ensemble</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Offres actives</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">47</div>
+                    <div class="stat-label">Candidatures reçues</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Candidats à contacter</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Embauches ce mois</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Actions -->
+        <div class="main-actions">
+            <!-- Gérer les offres d'emplois -->
+            <div class="action-card">
+                <div class="card-header">
+                    <span class="card-icon">💼</span>
+                    <h3 class="card-title">Gérer les offres d'emplois</h3>
+                    <p class="card-description">Créer, modifier et publier vos offres d'emploi</p>
+                </div>
+                <div class="card-content">
+                    <div class="card-actions">
+                        <button class="btn btn-primary" onclick="openJobModal()">Créer une nouvelle offre</button>
+                        <button class="btn btn-secondary" onclick="viewAllJobs()">Voir toutes les offres</button>
+                        <button class="btn btn-secondary" onclick="manageJobSettings()">Paramètres des offres</button>
+                    </div>
+                    
+                    <div class="quick-list">
+                        <div class="list-title">Offres récentes</div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <div class="item-name">Développeur Full Stack</div>
+                                <div class="item-details">15 candidatures • Publié il y a 3 jours</div>
+                            </div>
+                            <button class="item-action view-btn" onclick="editJob('dev-fullstack')">Modifier</button>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <div class="item-name">Designer UX/UI</div>
+                                <div class="item-details">8 candidatures • Publié il y a 1 semaine</div>
+                            </div>
+                            <button class="item-action view-btn" onclick="editJob('designer-ux')">Modifier</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gérer les candidatures -->
+            <div class="action-card">
+                <div class="card-header">
+                    <span class="card-icon">📋</span>
+                    <h3 class="card-title">Gérer les candidatures</h3>
+                    <p class="card-description">Examiner et traiter les candidatures reçues</p>
+                </div>
+                <div class="card-content">
+                    <div class="card-actions">
+                        <button class="btn btn-primary" onclick="viewAllApplications()">Voir toutes les candidatures</button>
+                        <button class="btn btn-secondary" onclick="filterApplications()">Filtrer les candidatures</button>
+                        <button class="btn btn-secondary" onclick="exportApplications()">Exporter les données</button>
+                    </div>
+                    
+                    <div class="quick-list">
+                        <div class="list-title">Candidatures récentes</div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <div class="item-name">Jean Dupont</div>
+                                <div class="item-details">Développeur • Candidature reçue il y a 2h</div>
+                            </div>
+                            <button class="item-action view-btn" onclick="reviewApplication('jean-dupont')">Examiner</button>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <div class="item-name">Sophie Martin</div>
+                                <div class="item-details">Designer • Candidature reçue hier</div>
+                            </div>
+                            <button class="item-action view-btn" onclick="reviewApplication('sophie-martin')">Examiner</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacter les candidats -->
+            <div class="action-card">
+                <div class="card-header">
+                    <span class="card-icon">📞</span>
+                    <h3 class="card-title">Contacter les candidats</h3>
+                    <p class="card-description">Communiquer avec vos candidats potentiels</p>
+                </div>
+                <div class="card-content">
+                    <div class="card-actions">
+                        <button class="btn btn-success" onclick="openContactModal()">Envoyer un message</button>
+                        <button class="btn btn-secondary" onclick="scheduleInterview()">Programmer un entretien</button>
+                        <button class="btn btn-secondary" onclick="viewMessageHistory()">Historique des messages</button>
+                    </div>
+                    
+                    <div class="quick-list">
+                        <div class="list-title">À contacter en priorité</div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <div class="item-name">Pierre Leclerc</div>
+                                <div class="item-details">Chef de projet • Profil excellent</div>
+                            </div>
+                            <button class="item-action contact-btn" onclick="contactCandidate('pierre-leclerc')">Contacter</button>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-info">
+                                <div class="item-name">Alice Dubois</div>
+                                <div class="item-details">Data Scientist • Recommandée</div>
+                            </div>
+                            <button class="item-action contact-btn" onclick="contactCandidate('alice-dubois')">Contacter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour créer une offre d'emploi -->
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Créer une nouvelle offre d'emploi</h3>
+                <button class="close-btn" onclick="closeModal('jobModal')">&times;</button>
+            </div>
+            <form id="jobForm">
+                <div class="form-group">
+                    <label for="jobTitle">Titre du poste *</label>
+                    <input type="text" id="jobTitle" name="jobTitle" required placeholder="Ex: Développeur Full Stack Senior">
+                </div>
+                <div class="form-group">
+                    <label for="jobLocation">Localisation *</label>
+                    <input type="text" id="jobLocation" name="jobLocation" required placeholder="Ex: Paris, France">
+                </div>
+                <div class="form-group">
+                    <label for="jobType">Type de contrat *</label>
+                    <select id="jobType" name="jobType" required>
+                        <option value="">Sélectionner un type</option>
+                        <option value="cdi">CDI</option>
+                        <option value="cdd">CDD</option>
+                        <option value="freelance">Freelance</option>
+                        <option value="stage">Stage</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Description du poste *</label>
+                    <textarea id="jobDescription" name="jobDescription" required placeholder="Décrivez les responsabilités et exigences du poste..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="jobSalary">Salaire (optionnel)</label>
+                    <input type="text" id="jobSalary" name="jobSalary" placeholder="Ex: 45 000 - 55 000 €">
+                </div>
+                <div class="card-actions">
+                    <button type="submit" class="btn btn-primary">Publier l'offre</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('jobModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal pour contacter un candidat -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Contacter un candidat</h3>
+                <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+            </div>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="candidateSelect">Sélectionner un candidat *</label>
+                    <select id="candidateSelect" name="candidateSelect" required>
+                        <option value="">Choisir un candidat</option>
+                        <option value="jean-dupont">Jean Dupont - Développeur</option>
+                        <option value="sophie-martin">Sophie Martin - Designer</option>
+                        <option value="pierre-leclerc">Pierre Leclerc - Chef de projet</option>
+                        <option value="alice-dubois">Alice Dubois - Data Scientist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="messageSubject">Sujet *</label>
+                    <input type="text" id="messageSubject" name="messageSubject" required placeholder="Ex: Opportunité d'emploi chez JobConnect">
+                </div>
+                <div class="form-group">
+                    <label for="messageContent">Message *</label>
+                    <textarea id="messageContent" name="messageContent" required placeholder="Rédigez votre message personnalisé..."></textarea>
+                </div>
+                <div class="card-actions">
+                    <button type="submit" class="btn btn-success">Envoyer le message</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('contactModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Gestion des modals
+        function openJobModal() {
+            document.getElementById('jobModal').classList.add('active');
+        }
+
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Fermer modal en cliquant à l'extérieur
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Fonctions principales - Gérer les offres d'emplois
+        function viewAllJobs() {
+            showNotification('Redirection vers la gestion des offres d\'emploi', 'info');
+        }
+
+        function manageJobSettings() {
+            showNotification('Ouverture des paramètres des offres', 'info');
+        }
+
+        function editJob(jobId) {
+            showNotification(`Modification de l'offre : ${jobId}`, 'info');
+        }
+
+        // Fonctions principales - Gérer les candidatures
+        function viewAllApplications() {
+            showNotification('Affichage de toutes les candidatures', 'info');
+        }
+
+        function filterApplications() {
+            showNotification('Ouverture des filtres de candidatures', 'info');
+        }
+
+        function exportApplications() {
+            showNotification('Export des candidatures en cours...', 'success');
+        }
+
+        function reviewApplication(candidateId) {
+            showNotification(`Examen de la candidature de ${candidateId}`, 'info');
+        }
+
+        // Fonctions principales - Contacter les candidats
+        function contactCandidate(candidateId) {
+            document.getElementById('candidateSelect').value = candidateId;
+            openContactModal();
+        }
+
+        function scheduleInterview() {
+            showNotification('Ouverture du planificateur d\'entretiens', 'info');
+        }
+
+        function viewMessageHistory() {
+            showNotification('Affichage de l\'historique des messages', 'info');
+        }
+
+        // Gestion des formulaires
+        document.getElementById('jobForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const jobData = Object.fromEntries(formData.entries());
+            
+            console.log('Nouvelle offre créée:', jobData);
+            showNotification('Offre d\'emploi créée avec succès !', 'success');
+            closeModal('jobModal');
+            this.reset();
+            
+            // Mise à jour des statistiques avec animation
+            updateJobStats();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const contactData = Object.fromEntries(formData.entries());
+            
+            console.log('Message envoyé:', contactData);
+            showNotification('Message envoyé avec succès !', 'success');
+            closeModal('contactModal');
+            this.reset();
+        });
+
+        // Système de notifications modernisé
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification show ${type}`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Mise à jour des statistiques avec animation
+        function updateJobStats() {
+            const jobsCount = document.querySelector('.stat-item:first-child .stat-value');
+            const currentCount = parseInt(jobsCount.textContent);
+            
+            // Animation du compteur
+            let start = currentCount;
+            const end = currentCount + 1;
+            const duration = 1000;
+            const startTime = performance.now();
+            
+            function animate(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = Math.round(start + (end - start) * progress);
+                jobsCount.textContent = current;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Initialisation avec effet de chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Tableau de bord recruteur initialisé');
+            
+            // Animation d'entrée séquentielle
+            setTimeout(() => {
+                showNotification('Bienvenue sur votre tableau de bord moderne ! 🚀', 'success');
+            }, 500);
+            
+            // Effet parallax léger sur le scroll
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.welcome-section');
+                const speed = 0.5;
+                parallax.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Raccourcis clavier améliorés
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'n': // Ctrl+N : Nouvelle offre
+                        e.preventDefault();
+                        openJobModal();
+                        showNotification('Raccourci: Nouvelle offre (Ctrl+N)', 'info');
+                        break;
+                    case 'm': // Ctrl+M : Nouveau message
+                        e.preventDefault();
+                        openContactModal();
+                        showNotification('Raccourci: Nouveau message (Ctrl+M)', 'info');
+                        break;
+                }
+            }
+            
+            // Échap pour fermer les modals
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // Effet de particules léger pour le background
+        function createFloatingElements() {
+            const container = document.body;
+            
+            for (let i = 0; i < 5; i++) {
+                const element = document.createElement('div');
+                element.style.position = 'fixed';
+                element.style.width = Math.random() * 6 + 4 + 'px';
+                element.style.height = element.style.width;
+                element.style.background = 'rgba(255, 255, 255, 0.1)';
+                element.style.borderRadius = '50%';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.pointerEvents = 'none';
+                element.style.zIndex = '0';
+                element.style.animation = `float ${Math.random() * 10 + 10}s infinite ease-in-out`;
+                element.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(element);
+            }
+        }
+
+        // Lancer l'effet de particules
+        setTimeout(createFloatingElements, 1000);
+
+        // Interaction avancée pour les cards
+        document.querySelectorAll('.action-card').forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+            });
+        });
+
+        // Gestion du thème et des préférences utilisateur
+        const savedTheme = localStorage.getItem('dashboard-theme');
+        if (savedTheme) {
+            document.body.setAttribute('data-theme', savedTheme);
+        }
+
+        // Auto-save des formulaires (en mémoire seulement)
+        let formDrafts = {};
+
+        function autoSaveForm(formId) {
+            const form = document.getElementById(formId);
+            const formData = new FormData(form);
+            formDrafts[formId] = Object.fromEntries(formData.entries());
+        }
+
+        // Auto-save toutes les 30 secondes
+        setInterval(() => {
+            document.querySelectorAll('form').forEach(form => {
+                if (form.id && document.querySelector(`#${form.id}`).closest('.modal.active')) {
+                    autoSaveForm(form.id);
+                }
+            });
+        }, 30000);
+
+        // Analytics légers pour l'UX
+        let userInteractions = {
+            modalOpens: 0,
+            buttonClicks: 0,
+            formSubmissions: 0
+        };
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn')) {
+                userInteractions.buttonClicks++;
+            }
+            if (e.target.onclick && e.target.onclick.toString().includes('Modal')) {
+                userInteractions.modalOpens++;
+            }
+        });
+
+        document.addEventListener('submit', function(e) {
+            userInteractions.formSubmissions++;
+        });
+
+        // Affichage des stats d'interaction après 5 minutes
+        setTimeout(() => {
+            if (userInteractions.buttonClicks > 5) {
+                showNotification('Vous êtes très actif ! 💪', 'success');
+            }
+        }, 300000);
+    </script>
+</body>
+</html>

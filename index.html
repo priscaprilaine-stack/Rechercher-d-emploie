@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JobNet - Trouvez l'emploi de vos rêves avec notre plateforme de recherche d'emploi intelligente. Des milliers d'opportunités professionnelles vous attendent.">
+    <meta name="keywords" content="emploi, recrutement, carrière, job, travail, opportunités">
+    <title>JobNet - Trouvez l'emploi de vos rêves</title>
+    <style>
+        /* Reset et configuration de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Couleurs principales */
+            --primary-blue: #1e40af;
+            --primary-blue-light: #3b82f6;
+            --primary-blue-dark: #1e3a8a;
+            --secondary-purple: #7c3aed;
+            --accent-emerald: #10b981;
+            --accent-orange: #f59e0b;
+            
+            /* Couleurs neutres */
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            /* Couleurs sémantiques */
+            --success: #059669;
+            --warning: #d97706;
+            --error: #dc2626;
+            --info: #0284c7;
+            
+            /* Typographie */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-weight-light: 300;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --font-weight-black: 900;
+            
+            /* Espacements */
+            --spacing-xs: 0.25rem;   /* 4px */
+            --spacing-sm: 0.5rem;    /* 8px */
+            --spacing-md: 1rem;      /* 16px */
+            --spacing-lg: 1.5rem;    /* 24px */
+            --spacing-xl: 2rem;      /* 32px */
+            --spacing-2xl: 3rem;     /* 48px */
+            --spacing-3xl: 4rem;     /* 64px */
+            --spacing-4xl: 5rem;     /* 80px */
+            
+            /* Rayons de bordure */
+            --radius-sm: 0.375rem;   /* 6px */
+            --radius-md: 0.5rem;     /* 8px */
+            --radius-lg: 0.75rem;    /* 12px */
+            --radius-xl: 1rem;       /* 16px */
+            --radius-2xl: 1.5rem;    /* 24px */
+            --radius-full: 9999px;
+            
+            /* Ombres */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            
+            /* Transitions */
+            --transition-fast: 150ms ease-in-out;
+            --transition-normal: 250ms ease-in-out;
+            --transition-slow: 350ms ease-in-out;
+        }
+
+        /* Typographie de base */
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            font-weight: var(--font-weight-normal);
+            line-height: 1.6;
+            color: var(--gray-800);
+            background-color: white;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Utilitaires de texte */
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .text-6xl { font-size: 3.75rem; line-height: 1; }
+
+        .font-light { font-weight: var(--font-weight-light); }
+        .font-normal { font-weight: var(--font-weight-normal); }
+        .font-medium { font-weight: var(--font-weight-medium); }
+        .font-semibold { font-weight: var(--font-weight-semibold); }
+        .font-bold { font-weight: var(--font-weight-bold); }
+        .font-black { font-weight: var(--font-weight-black); }
+
+        /* Header professionnel */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            transition: all var(--transition-normal);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--spacing-md) var(--spacing-xl);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--spacing-lg);
+            font-weight: var(--font-weight-bold);
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-bold);
+            font-size: 1.125rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-2xl);
+            align-items: center;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--text-sm);
+            position: relative;
+            transition: color var(--transition-normal);
+            padding: var(--spacing-sm) 0;
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+            transition: width var(--transition-normal);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--text-sm);
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Menu mobile */
+        .mobile-menu-button {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+        }
+
+        .mobile-menu-button span {
+            width: 24px;
+            height: 2px;
+            background: var(--gray-700);
+            transition: all var(--transition-normal);
+        }
+
+        /* Section Hero */
+        .hero {
+            background: linear-gradient(135deg, 
+                rgba(30, 64, 175, 0.03) 0%, 
+                rgba(124, 58, 237, 0.03) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle at center, 
+                rgba(30, 64, 175, 0.08) 0%, 
+                transparent 60%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--spacing-4xl) var(--spacing-xl);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-4xl);
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: var(--font-weight-black);
+            line-height: 1.1;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-content .highlight {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: var(--text-xl);
+            color: var(--gray-600);
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: var(--spacing-md) var(--spacing-2xl);
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-2xl);
+            padding: var(--spacing-2xl);
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            border: 1px solid var(--gray-100);
+        }
+
+        .demo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+        }
+
+        .search-interface {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .search-bar {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-lg);
+            padding-right: 120px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            font-size: var(--text-base);
+            transition: all var(--transition-normal);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .search-button {
+            position: absolute;
+            right: var(--spacing-xs);
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .search-button:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .job-results {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .job-item {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border-left: 4px solid var(--primary-blue);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .job-item:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateX(4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .job-title {
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--text-base);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .job-details {
+            font-size: var(--text-sm);
+            opacity: 0.8;
+        }
+
+        /* Section Fonctionnalités */
+        .features {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gray-50);
+        }
+
+        .features-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-4xl);
+        }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-subtitle {
+            font-size: var(--text-xl);
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-slow);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .feature-description {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Section Statistiques */
+        .stats {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: white;
+            padding: var(--spacing-4xl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200"><polygon fill="rgba(255,255,255,0.1)" points="0,100 1000,0 1000,100"/></svg>');
+            background-size: cover;
+        }
+
+        .stats-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform var(--transition-normal);
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-black);
+            display: block;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            font-size: var(--text-lg);
+            opacity: 0.9;
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* Section CTA finale */
+        .final-cta {
+            background: var(--gray-900);
+            color: white;
+            padding: var(--spacing-4xl) 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+        }
+
+        .cta-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .cta-description {
+            font-size: var(--text-xl);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.6;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: var(--spacing-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--gray-900);
+            border: 2px solid white;
+        }
+
+        .btn-white:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer professionnel */
+        .footer {
+            background: var(--gray-900);
+            color: white;
+            padding: var(--spacing-4xl) 0 var(--spacing-xl);
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-2xl);
+        }
+
+        .footer-section h3 {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-lg);
+            color: white;
+        }
+
+        .footer-section p {
+            color: var(--gray-300);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-section ul li a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+            display: inline-block;
+            padding: var(--spacing-xs) 0;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-xl) 0;
+            border-top: 1px solid var(--gray-700);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-bottom p {
+            color: var(--gray-400);
+            margin: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .social-links a {
+            color: var(--gray-400);
+            font-size: var(--text-lg);
+            transition: color var(--transition-normal);
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-2xl);
+                text-align: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .demo-card {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: flex;
+            }
+
+            .hero-container {
+                padding: var(--spacing-2xl) var(--spacing-lg);
+            }
+
+            .hero-content h1 {
+                font-size: var(--text-3xl);
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-large {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .demo-card {
+                max-width: 100%;
+                padding: var(--spacing-lg);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-lg);
+            }
+
+            .cta-actions {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                padding: var(--spacing-md) var(--spacing-lg);
+            }
+        }
+
+        /* Animation d'apparition */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barre de défilement personnalisée */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        /* États de focus pour l'accessibilité */
+        .btn:focus-visible,
+        .search-input:focus-visible,
+        .nav-links a:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        /* Amélioration des performances d'animation */
+        .feature-card,
+        .job-item,
+        .stat-item {
+            will-change: transform;
+        }
+
+        /* Mode sombre (optionnel) */
+        @media (prefers-color-scheme: dark) {
+            .demo-card {
+                background: var(--gray-800);
+                border-color: var(--gray-700);
+                color: white;
+            }
+
+            .search-input {
+                background: var(--gray-700);
+                border-color: var(--gray-600);
+                color: white;
+            }
+
+            .job-item {
+                background: var(--gray-700);
+                color: white;
+            }
+        }
+
+
+
+
+                /* Variables CSS du système original */
+                :root {
+            --primary-blue: #1e40af;
+            --primary-blue-light: #3b82f6;
+            --primary-blue-dark: #1e3a8a;
+            --secondary-purple: #7c3aed;
+            --accent-emerald: #10b981;
+            --accent-orange: #f59e0b;
+            
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            --success: #059669;
+            --warning: #d97706;
+            --error: #dc2626;
+            --info: #0284c7;
+            
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-weight-light: 300;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --font-weight-black: 900;
+            
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+            --spacing-4xl: 5rem;
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            
+            --transition-fast: 150ms ease-in-out;
+            --transition-normal: 250ms ease-in-out;
+            --transition-slow: 350ms ease-in-out;
+        }
+
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--gray-800);
+            background-color: white;
+        }
+
+        /* Utilitaires */
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+
+        .font-medium { font-weight: var(--font-weight-medium); }
+        .font-semibold { font-weight: var(--font-weight-semibold); }
+        .font-bold { font-weight: var(--font-weight-bold); }
+        .font-black { font-weight: var(--font-weight-black); }
+
+        /* Composants de base */
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-4xl);
+        }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-subtitle {
+            font-size: var(--text-xl);
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--text-base);
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--gray-900);
+            border: 2px solid white;
+        }
+
+        .btn-white:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTION FONCTIONNALITÉS ===== */
+        .features {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gray-50);
+        }
+
+        .features-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-4xl);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-slow);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-purple));
+            transform: scaleX(0);
+            transition: transform var(--transition-normal);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-xl);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .feature-card:hover .feature-icon::after {
+            opacity: 0.2;
+        }
+
+        .feature-title {
+            font-size: var(--text-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .feature-description {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .feature-benefits {
+            list-style: none;
+            text-align: left;
+        }
+
+        .feature-benefits li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            color: var(--gray-700);
+            font-size: var(--text-sm);
+        }
+
+        .feature-benefits li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: var(--font-weight-bold);
+            font-size: var(--text-base);
+        }
+
+        /* Sous-section avec statistiques */
+        .features-stats {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            margin-top: var(--spacing-4xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-200);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            background: var(--gray-50);
+            transition: all var(--transition-normal);
+        }
+
+        .stat-item:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-weight-black);
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item:hover .stat-number {
+            -webkit-text-fill-color: white;
+        }
+
+        .stat-label {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* ===== SECTION ENTREPRISES ===== */
+        .enterprises {
+            padding: var(--spacing-4xl) 0;
+            background: linear-gradient(135deg, 
+                rgba(30, 64, 175, 0.05) 0%, 
+                rgba(124, 58, 237, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enterprises::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, 
+                rgba(124, 58, 237, 0.1) 0%, 
+                transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .enterprises-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+            position: relative;
+            z-index: 10;
+        }
+
+        .enterprise-solutions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-4xl);
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            transition: all var(--transition-slow);
+        }
+
+        .solution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-2xl);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            z-index: -1;
+        }
+
+        .solution-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .solution-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .solution-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--gray-900);
+        }
+
+        .solution-description {
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .solution-features {
+            list-style: none;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .solution-features li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            color: var(--gray-700);
+        }
+
+        .solution-features li::before {
+            content: '→';
+            color: var(--primary-blue);
+            font-weight: var(--font-weight-bold);
+            font-size: var(--text-lg);
+        }
+
+        .solution-cta {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        /* Témoignages entreprises */
+        .testimonials {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            margin-top: var(--spacing-4xl);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .testimonial-card {
+            background: var(--gray-50);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            border-left: 4px solid var(--primary-blue);
+            transition: all var(--transition-normal);
+        }
+
+        .testimonial-card:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .testimonial-card:hover .testimonial-avatar {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        .testimonial-info h4 {
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .testimonial-info p {
+            font-size: var(--text-sm);
+            opacity: 0.8;
+        }
+
+        /* ===== SECTION CONTACT ===== */
+        .contact {
+            padding: var(--spacing-4xl) 0;
+            background: var(--gray-900);
+            color: white;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(30, 64, 175, 0.1) 0%, 
+                rgba(124, 58, 237, 0.1) 100%);
+        }
+
+        .contact-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-xl);
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-4xl);
+            align-items: start;
+        }
+
+        .contact-info {
+            padding-right: var(--spacing-xl);
+        }
+
+        .contact-info h2 {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-lg);
+            background: linear-gradient(135deg, white, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-info p {
+            font-size: var(--text-lg);
+            color: var(--gray-300);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-normal);
+        }
+
+        .contact-method:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(8px);
+        }
+
+        .contact-method-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .contact-method-info h4 {
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .contact-method-info p {
+            color: var(--gray-400);
+            margin: 0;
+            font-size: var(--text-sm);
+        }
+
+        /* Formulaire de contact */
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-2xl);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--spacing-sm);
+            color: var(--gray-200);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: var(--text-base);
+            transition: all var(--transition-normal);
+            outline: none;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple));
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .form-note {
+            margin-top: var(--spacing-md);
+            font-size: var(--text-sm);
+            color: var(--gray-400);
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .features-grid,
+            .enterprise-solutions {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-2xl);
+            }
+
+            .contact-info {
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: var(--text-3xl);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .feature-card,
+            .solution-card {
+                padding: var(--spacing-lg);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info h2 {
+                font-size: var(--text-3xl);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .enterprise-solutions,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .solution-card,
+            .feature-card {
+                margin: 0 var(--spacing-sm);
+            }
+        }
+
+        /* Animations d'apparition */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Amélioration des performances */
+        .feature-card,
+        .solution-card,
+        .testimonial-card,
+        .contact-method {
+            will-change: transform;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="nav" role="navigation" aria-label="Navigation principale">
+            <a href="#accueil" class="logo" aria-label="JobNet - Accueil">
+                <div class="logo-icon" aria-hidden="true">JN</div>
+                JobNet
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                <li><a href="#entreprises">Entreprises</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="mobile-menu-button" aria-label="Menu mobile" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+
+            <div class="nav-actions">
+                <a href="{% url 'connexion' %}" class="btn btn-outline">Connexion</a>
+                <a href="{% url 'inscription' %}" class="btn btn-primary">S'inscrire</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <!-- Section Hero -->
+    <main>
+        <section class="hero" id="accueil" role="banner">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>
+                        Trouvez <span class="highlight">l'emploi parfait</span> 
+                        qui correspond à vos ambitions
+                    </h1>
+                    <p>
+                        Découvrez des milliers d'opportunités professionnelles soigneusement sélectionnées. 
+                        Notre plateforme intelligente vous connecte aux meilleures entreprises et 
+                        accélère votre parcours vers le succès.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{% url 'inscription' %}" class="btn btn-primary btn-large">
+                            Commencer gratuitement
+                        </a>
+                        <a href="#fonctionnalites" class="btn btn-outline btn-large">
+                            Découvrir comment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+
+    <!-- ===== SECTION FONCTIONNALITÉS ===== -->
+    <section class="features" id="fonctionnalites">
+        <div class="features-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">
+                    Des fonctionnalités <span style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">intelligentes</span>
+                </h2>
+                <p class="section-subtitle">
+                    Découvrez notre écosystème complet conçu pour révolutionner votre recherche d'emploi 
+                    et optimiser vos chances de décrocher le poste de vos rêves.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Matching Intelligent</h3>
+                    <p class="feature-description">
+                        Notre algorithme d'IA analyse votre profil et vous propose les offres 
+                        les plus pertinentes selon vos compétences et aspirations.
+                    </p>
+                    <ul class="feature-benefits">
+                        <li>Recommandations personnalisées en temps réel</li>
+                        <li>Score de compatibilité pour chaque offre</li>
+                        <li>Suggestions d'amélioration de profil</li>
+                        <li>Alertes automatiques pour nouveaux matchs</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Analytics Avancés</h3>
+                    <p class="feature-description">
+                        Suivez vos candidatures, analysez vos performances et optimisez 
+                        votre stratégie grâce à des insights détaillés.
+                    </p>
+                    <ul class="feature-benefits">
+                        <li>Dashboard de suivi des candidatures</li>
+                        <li>Statistiques de taux de réponse</li>
+                        <li>Analyse des mots-clés efficaces</li>
+                        <li>Rapports de performance mensuels</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title">Réseau Professionnel</h3>
+                    <p class="feature-description">
+                        Élargissez votre réseau avec des professionnels de votre secteur 
+                        et accédez aux opportunités cachées du marché.
+                    </p>
+                    <ul class="feature-benefits">
+                        <li>Connexions sectorielles ciblées</li>
+                        <li>Messages directs avec recruteurs</li>
+                        <li>Événements networking virtuels</li>
+                        <li>Recommandations par pairs</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="feature-title">Formation Continue</h3>
+                    <p class="feature-description">
+                        Développez vos compétences avec nos cours en ligne et certifications 
+                        reconnues par les plus grandes entreprises.
+                    </p>
+                    <ul class="feature-benefits">
+                        <li>Catalogue de +500 formations</li>
+                        <li>Certifications professionnelles</li>
+                        <li>Parcours personnalisés</li>
+                        <li>Suivi de progression détaillé</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💼</div>
+                    <h3 class="feature-title">CV Intelligent</h3>
+                    <p class="feature-description">
+                        Créez des CV optimisés automatiquement adaptés à chaque offre 
+                        grâce à notre outil de génération assistée par IA.
+                    </p>
+                    <ul class="feature-benefits">
+                        <li>Templates professionnels modernes</li>
+                        <li>Optimisation ATS automatique</li>
+                        <li>Suggestions de contenu personnalisées</li>
+                        <li>Versions multiples pour différents postes</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Candidature Express</h3>
+                    <p class="feature-description">
+                        Postulez en un clic avec notre système de candidature rapide 
+                        qui pré-remplit automatiquement vos informations.
+                    </p>
+                    <ul class="feature-benefits">
+                        <li>Candidature en 30 secondes</li>
+                        <li>Pré-remplissage intelligent des formulaires</li>
+                        <li>Lettres de motivation personnalisées</li>
+                        <li>Suivi automatique des réponses</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Statistiques des fonctionnalités -->
+            <div class="features-stats fade-in">
+                <div class="section-header">
+                    <h3 class="section-title" style="font-size: var(--text-2xl); margin-bottom: var(--spacing-lg);">
+                        Résultats prouvés de notre plateforme
+                    </h3>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">85%</span>
+                        <span class="stat-label">Taux de réussite</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3x</span>
+                        <span class="stat-label">Plus de réponses</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">21j</span>
+                        <span class="stat-label">Temps moyen de recherche</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Satisfaction utilisateur</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION ENTREPRISES ===== -->
+    <section class="enterprises" id="entreprises">
+        <div class="enterprises-container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">
+                    Solutions <span style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">entreprises</span>
+                </h2>
+                <p class="section-subtitle">
+                    Révolutionnez votre processus de recrutement avec nos outils intelligents 
+                    et trouvez les talents parfaits pour votre équipe en un temps record.
+                </p>
+            </div>
+
+            <div class="enterprise-solutions">
+                <div class="solution-card fade-in">
+                    <div class="solution-header">
+                        <div class="solution-icon">🏢</div>
+                        <div>
+                            <h3 class="solution-title">Recrutement Premium</h3>
+                            <p style="color: var(--gray-600); margin: 0; font-weight: var(--font-weight-medium);">
+                                Pour les entreprises en croissance
+                            </p>
+                        </div>
+                    </div>
+                    <p class="solution-description">
+                        Accédez à notre vivier de talents qualifiés avec des outils de sourcing avancés 
+                        et un accompagnement personnalisé pour optimiser vos recrutements.
+                    </p>
+                    <ul class="solution-features">
+                        <li>Accès à +2M de profils qualifiés</li>
+                        <li>Filtres de recherche ultra-précis</li>
+                        <li>Algorithme de matching avancé</li>
+                        <li>Gestion centralisée des candidatures</li>
+                        <li>Analytics et reporting détaillés</li>
+                        <li>Support client dédié 24/7</li>
+                    </ul>
+                    <div class="solution-cta">
+                        <a href="#contact" class="btn btn-primary">Essai gratuit 30 jours</a>
+                        <a href="#demo" class="btn btn-outline">Voir la démo</a>
+                    </div>
+                </div>
+
+                <div class="solution-card fade-in">
+                    <div class="solution-header">
+                        <div class="solution-icon">🤖</div>
+                        <div>
+                            <h3 class="solution-title">ATS Intelligent</h3>
+                            <p style="color: var(--gray-600); margin: 0; font-weight: var(--font-weight-medium);">
+                                Automatisation complète
+                            </p>
+                        </div>
+                    </div>
+                    <p class="solution-description">
+                        Notre système de suivi des candidats propulsé par l'IA automatise 
+                        vos processus de recrutement et améliore l'expérience candidat.
+                    </p>
+                    <ul class="solution-features">
+                        <li>Tri automatique des CV par pertinence</li>
+                        <li>Entretiens vidéo intégrés</li>
+                        <li>Scoring automatique des candidats</li>
+                        <li>Workflows personnalisables</li>
+                        <li>Intégrations SIRH existants</li>
+                        <li>Conformité RGPD garantie</li>
+                    </ul>
+                    <div class="solution-cta">
+                        <a href="#contact" class="btn btn-primary">Commencer maintenant</a>
+                        <a href="#pricing" class="btn btn-outline">Voir les tarifs</a>
+                    </div>
+                </div>
+
+                <div class="solution-card fade-in">
+                    <div class="solution-header">
+                        <div class="solution-icon">🎯</div>
+                        <div>
+                            <h3 class="solution-title">Marque Employeur</h3>
+                            <p style="color: var(--gray-600); margin: 0; font-weight: var(--font-weight-medium);">
+                                Attraction des talents
+                            </p>
+                        </div>
+                    </div>
+                    <p class="solution-description">
+                        Renforcez votre attractivité employeur avec des pages entreprise 
+                        personnalisées et des campagnes de recrutement ciblées.
+                    </p>
+                    <ul class="solution-features">
+                        <li>Page entreprise premium personnalisée</li>
+                        <li>Campagnes de recrutement sponsorisées</li>
+                        <li>Gestion de votre e-réputation RH</li>
+                        <li>Avis employés et notation</li>
+                        <li>Content marketing RH</li>
+                        <li>Analytics de performance marque</li>
+                    </ul>
+                    <div class="solution-cta">
+                        <a href="#contact" class="btn btn-primary">Booster ma marque</a>
+                        <a href="#examples" class="btn btn-outline">Voir des exemples</a>
+                    </div>
+                </div>
+
+                <div class="solution-card fade-in">
+                    <div class="solution-header">
+                        <div class="solution-icon">📈</div>
+                        <div>
+                            <h3 class="solution-title">Analytics RH</h3>
+                            <p style="color: var(--gray-600); margin: 0; font-weight: var(--font-weight-medium);">
+                                Data-driven recruitment
+                            </p>
+                        </div>
+                    </div>
+                    <p class="solution-description">
+                        Optimisez vos stratégies RH grâce à des tableaux de bord avancés 
+                        et des insights prédictifs sur le marché de l'emploi.
+                    </p>
+                    <ul class="solution-features">
+                        <li>Dashboards temps réel personnalisés</li>
+                        <li>Prédictions de turnover</li>
+                        <li>Analyse de la concurrence RH</li>
+                        <li>ROI des campagnes de recrutement</li>
+                        <li>Benchmarks sectoriels</li>
+                        <li>Rapports automatisés</li>
+                    </ul>
+                    <div class="solution-cta">
+                        <a href="#contact" class="btn btn-primary">Analyser mes données</a>
+                        <a href="#sample" class="btn btn-outline">Rapport exemple</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Témoignages entreprises -->
+            <div class="testimonials fade-in">
+                <div class="section-header">
+                    <h3 class="section-title" style="font-size: var(--text-2xl);">
+                        Ils nous font confiance
+                    </h3>
+                    <p class="section-subtitle">
+                        Découvrez comment nos solutions ont transformé les processus RH 
+                        de centaines d'entreprises à travers la France.
+                    </p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "JobNet a réduit notre temps de recrutement de 60%. L'IA de matching 
+                            nous propose vraiment les meilleurs candidats. Un game-changer pour notre RH."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">MR</div>
+                            <div class="testimonial-info">
+                                <h4>Marie Rodriguez</h4>
+                                <p>DRH - TechStartup (150 employés)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "Depuis qu'on utilise JobNet, notre taux de rétention a augmenté de 40%. 
+                            Les profils sont vraiment mieux matchés avec notre culture d'entreprise."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">PD</div>
+                            <div class="testimonial-info">
+                                <h4>Pierre Dubois</h4>
+                                <p>Responsable Recrutement - FinanceCorp</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">
+                            "L'interface est intuitive et les analytics nous ont permis d'optimiser 
+                            nos annonces. ROI exceptionnel dès le premier mois."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">SL</div>
+                            <div class="testimonial-info">
+                                <h4>Sophie Laurent</h4>
+                                <p>CEO - DigitalAgency</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <h2>Parlons de votre projet</h2>
+                    <p>
+                        Que vous soyez candidat à la recherche de nouvelles opportunités 
+                        ou entreprise souhaitant optimiser vos recrutements, notre équipe 
+                        d'experts est là pour vous accompagner dans votre réussite.
+                    </p>
+
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📧</div>
+                            <div class="contact-method-info">
+                                <h4>Email professionnel</h4>
+                                <p>contact@jobnet.fr • Réponse sous 2h</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📞</div>
+                            <div class="contact-method-info">
+                                <h4>Support téléphonique</h4>
+                                <p>01 23 45 67 89 • Lun-Ven 9h-18h</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon">💬</div>
+                            <div class="contact-method-info">
+                                <h4>Chat en direct</h4>
+                                <p>Assistance instantanée • Disponible 24/7</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📍</div>
+                            <div class="contact-method-info">
+                                <h4>Bureaux parisiens</h4>
+                                <p>15 Rue de la Tech, 75009 Paris • Sur RDV</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Prénom *</label>
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    name="firstName" 
+                                    class="form-input" 
+                                    placeholder="Votre prénom"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Nom *</label>
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    name="lastName" 
+                                    class="form-input" 
+                                    placeholder="Votre nom"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email professionnel *</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input" 
+                                placeholder="votre.email@entreprise.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Téléphone</label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    class="form-input" 
+                                    placeholder="+33 1 23 45 67 89"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Entreprise</label>
+                                <input 
+                                    type="text" 
+                                    id="company" 
+                                    name="company" 
+                                    class="form-input" 
+                                    placeholder="Nom de votre entreprise"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Sujet de votre demande *</label>
+                            <select id="subject" name="subject" class="form-select" required>
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="demo">Demande de démonstration</option>
+                                <option value="pricing">Informations tarifaires</option>
+                                <option value="partnership">Partenariat commercial</option>
+                                <option value="support">Support technique</option>
+                                <option value="career">Opportunités de carrière</option>
+                                <option value="other">Autre demande</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Votre message *</label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                class="form-textarea" 
+                                placeholder="Décrivez-nous votre projet, vos besoins ou votre question en détail..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            Envoyer ma demande
+                        </button>
+
+                        <p class="form-note">
+                            En soumettant ce formulaire, vous acceptez que vos données soient utilisées 
+                            pour vous recontacter. Conforme RGPD • Données sécurisées • 
+                            <a href="#privacy" style="color: var(--primary-blue); text-decoration: underline;">
+                                Politique de confidentialité
+                            </a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animation d'apparition au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Animation de succès
+            const submitBtn = this.querySelector('.form-submit');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Envoi en cours...';
+            submitBtn.style.background = 'var(--success)';
+            submitBtn.disabled = true;
+            
+            // Simulation d'envoi
+            setTimeout(() => {
+                submitBtn.textContent = '✓ Message envoyé !';
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                    this.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Effet de parallaxe léger sur les sections
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.enterprises::before');
+            if (parallax) {
+                const speed = scrolled * 0.5;
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+
+        // Amélioration de l'accessibilité
+        document.querySelectorAll('.feature-card, .solution-card, .testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.outline = '2px solid transparent';
+            });
+            
+            card.addEventListener('focus', function() {
+                this.style.outline = '2px solid var(--primary-blue)';
+            });
+        });
+    </script>
+
+
+
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>JobNet</h3>
+                <p>
+                    La plateforme de référence pour votre évolution professionnelle. 
+                    Nous connectons les talents aux meilleures opportunités depuis 2020.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="LinkedIn" title="Suivez-nous sur LinkedIn">in</a>
+                    <a href="#" aria-label="Twitter" title="Suivez-nous sur Twitter">tw</a>
+                    <a href="#" aria-label="Facebook" title="Suivez-nous sur Facebook">fb</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Pour les candidats</h3>
+                <ul>
+                    <li><a href="#recherche">Rechercher un emploi</a></li>
+                    <li><a href="#profil">Créer un profil</a></li>
+                    <li><a href="#conseils">Conseils carrière</a></li>
+                    <li><a href="#formations">Formations gratuites</a></li>
+                    <li><a href="#salaires">Guide des salaires</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Pour les entreprises</h3>
+                <ul>
+                    <li><a href="#publier">Publier une offre</a></li>
+                    <li><a href="#candidats">Base de candidats</a></li>
+                    <li><a href="#solutions">Solutions RH</a></li>
+                    <li><a href="#tarifs">Tarifs entreprises</a></li>
+                    <li><a href="#api">API Recrutement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support & Légal</h3>
+                <ul>
+                    <li><a href="#aide">Centre d'aide</a></li>
+                    <li><a href="#contact">Nous contacter</a></li>
+                    <li><a href="#confidentialite">Politique de confidentialité</a></li>
+                    <li><a href="#cgu">Conditions d'utilisation</a></li>
+                    <li><a href="#cookies">Gestion des cookies</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 JobNet. Tous droits réservés.</p>
+            <p>🇫🇷 Fièrement français • RGPD Conforme</p>
+        </div>
+    </footer>
+</body>
+</html>

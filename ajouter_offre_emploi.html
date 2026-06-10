@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création d'Offre d'Emploi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-sections {
+            display: grid;
+            gap: 30px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: "▶";
+            color: #667eea;
+            font-size: 0.8em;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-grid.two-cols {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-grid.three-cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e1e8ed;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background: #d5dbdb;
+            transform: translateY(-1px);
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e1e8ed;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 33%;
+            transition: width 0.3s ease;
+        }
+
+        .errorlist {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            list-style: none;
+            padding: 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid.two-cols,
+            .form-grid.three-cols {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                margin: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Création d'Offre d'Emploi</h1>
+            <p>Créez une offre d'emploi complète et attractive</p>
+        </div>
+
+        <div class="form-container">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            <form id="jobForm" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-sections">
+                    <!-- Section 1: Informations générales -->
+                    <div class="section">
+                        <h2>Informations Générales</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.job_title.id_for_label }}">Intitulé du poste <span class="required">*</span></label>
+                                {{ form.job_title }}
+                                {{ form.job_title.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.contract_type.id_for_label }}">Type de contrat <span class="required">*</span></label>
+                                {{ form.contract_type }}
+                                {{ form.contract_type.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.location.id_for_label }}">Lieu de travail <span class="required">*</span></label>
+                                {{ form.location }}
+                                {{ form.location.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.company_name.id_for_label }}">Nom de l'entreprise <span class="required">*</span></label>
+                                {{ form.company_name }}
+                                {{ form.company_name.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.sector.id_for_label }}">Secteur d'activité</label>
+                                {{ form.sector }}
+                                {{ form.sector.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.reference.id_for_label }}">Référence de l'offre</label>
+                                {{ form.reference }}
+                                {{ form.reference.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.company_description.id_for_label }}">Description de l'entreprise</label>
+                                {{ form.company_description }}
+                                {{ form.company_description.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Description du poste -->
+                    <div class="section">
+                        <h2>Description du Poste</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="{{ form.job_description.id_for_label }}">Description du poste <span class="required">*</span></label>
+                                {{ form.job_description }}
+                                {{ form.job_description.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.missions.id_for_label }}">Missions et tâches détaillées</label>
+                                {{ form.missions }}
+                                {{ form.missions.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.context.id_for_label }}">Contexte du recrutement</label>
+                                {{ form.context }}
+                                {{ form.context.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Profil recherché -->
+                    <div class="section">
+                        <h2>Profil Recherché</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.education.id_for_label }}">Formation et qualifications</label>
+                                {{ form.education }}
+                                {{ form.education.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.experience.id_for_label }}">Expérience professionnelle</label>
+                                {{ form.experience }}
+                                {{ form.experience.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.hierarchy_level.id_for_label }}">Niveau hiérarchique</label>
+                                {{ form.hierarchy_level }}
+                                {{ form.hierarchy_level.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.languages.id_for_label }}">Langues requises</label>
+                                {{ form.languages }}
+                                {{ form.languages.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.technical_skills.id_for_label }}">Compétences techniques</label>
+                                {{ form.technical_skills }}
+                                {{ form.technical_skills.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.soft_skills.id_for_label }}">Compétences transversales et qualités personnelles</label>
+                                {{ form.soft_skills }}
+                                {{ form.soft_skills.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.specific_tools.id_for_label }}">Outils spécifiques</label>
+                                {{ form.specific_tools }}
+                                {{ form.specific_tools.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Conditions de travail et rémunération -->
+                    <div class="section">
+                        <h2>Conditions de Travail</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.work_time.id_for_label }}">Horaires de travail</label>
+                                {{ form.work_time }}
+                                {{ form.work_time.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.remote_work.id_for_label }}">Modalités de télétravail</label>
+                                {{ form.remote_work }}
+                                {{ form.remote_work.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.travel.id_for_label }}">Déplacements</label>
+                                {{ form.travel }}
+                                {{ form.travel.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.salary.id_for_label }}">Rémunération</label>
+                                {{ form.salary }}
+                                {{ form.salary.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.start_date.id_for_label }}">Date de début</label>
+                                {{ form.start_date }}
+                                {{ form.start_date.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.contract_duration.id_for_label }}">Durée du contrat</label>
+                                {{ form.contract_duration }}
+                                {{ form.contract_duration.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.benefits.id_for_label }}">Avantages et bénéfices</label>
+                                {{ form.benefits }}
+                                {{ form.benefits.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.specific_criteria.id_for_label }}">Critères spécifiques</label>
+                                {{ form.specific_criteria }}
+                                {{ form.specific_criteria.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Candidature -->
+                    <div class="section">
+                        <h2>Processus de Candidature</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.application_method.id_for_label }}">Modalités de candidature</label>
+                                {{ form.application_method }}
+                                {{ form.application_method.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.cv_upload.id_for_label }}">Importer un CV</label>
+                                {{ form.cv_upload }}
+                                <small>Formats acceptés : PDF, DOC, DOCX</small>
+                                {{ form.cv_upload.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.contact_email.id_for_label }}">Email de contact <span class="required">*</span></label>
+                                {{ form.contact_email }}
+                                {{ form.contact_email.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.contact_name.id_for_label }}">Nom du contact</label>
+                                {{ form.contact_name }}
+                                {{ form.contact_name.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.application_deadline.id_for_label }}">Date limite de candidature</label>
+                                {{ form.application_deadline }}
+                                {{ form.application_deadline.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.diversity.id_for_label }}">Engagement diversité et inclusion</label>
+                                {{ form.diversity }}
+                                {{ form.diversity.errors }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button type="submit" class="btn btn-primary">Publier l'offre</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

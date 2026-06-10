@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Candidature</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            margin-bottom: 12px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 45px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4facfe;
+            margin-bottom: 35px;
+        }
+
+        .section.inactive {
+            opacity: 0.7;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2::before {
+            content: "●";
+            color: #4facfe;
+            font-size: 1.2em;
+        }
+
+        .section p {
+            color: #5a6c7d;
+            font-size: 1em;
+            margin-bottom: 12px;
+        }
+
+        .section p strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .experience-block {
+            border: 2px solid #e8f4fd;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: #fafcff;
+        }
+
+        .experience-block h4 {
+            color: #1e3c72;
+            margin-bottom: 18px;
+            font-size: 1.1em;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+            color: white;
+            margin-left: 15px;
+        }
+
+        .btn-toggle-active {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            margin-left: 15px;
+        }
+
+        .btn-toggle-active.activate {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 45px;
+            padding-top: 35px;
+            border-top: 2px solid #e8f4fd;
+        }
+
+        .messages {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .messages li.success {
+            color: #2ecc71;
+            font-weight: 600;
+        }
+
+        .messages li.error {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .header {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 22px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Détails de la Candidature</h1>
+        </div>
+        <div class="content">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <!-- Informations Personnelles -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Informations Personnelles</h2>
+                <p><strong>Nom complet :</strong> {{ candidat.full_name }}</p>
+                <p><strong>Email :</strong> {{ candidat.email }}</p>
+                <p><strong>Téléphone :</strong> {{ candidat.phone }}</p>
+                <p><strong>Adresse :</strong> {{ candidat.address }}</p>
+                <p><strong>Statut :</strong> {{ candidat.is_active|yesno:"Actif,Inactif" }}</p>
+            </div>
+
+            <!-- Informations sur la Candidature -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Informations sur la Candidature</h2>
+                <p><strong>Intitulé du poste :</strong> {{ candidat.job_title }}</p>
+                <p><strong>Référence de l'offre :</strong> {{ candidat.job_reference|default:"Non spécifié" }}</p>
+                <p><strong>Date de candidature :</strong> {{ candidat.created_at|date:"d/m/Y" }}</p>
+                <p><strong>Dernière mise à jour :</strong> {{ candidat.updated_at|date:"d/m/Y" }}</p>
+            </div>
+
+            <!-- Formation et Qualifications -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Formation et Qualifications</h2>
+                <p><strong>Niveau d'études :</strong> {{ candidat.get_education_level_display|default:"Non spécifié" }}</p>
+                <p><strong>Diplôme principal :</strong> {{ candidat.main_diploma|default:"Non spécifié" }}</p>
+                <p><strong>Établissement :</strong> {{ candidat.institution|default:"Non spécifié" }}</p>
+                <p><strong>Année d'obtention :</strong> {{ candidat.graduation_year|default:"Non spécifié" }}</p>
+                <p><strong>Certifications :</strong> {{ candidat.certifications|default:"Non spécifié" }}</p>
+            </div>
+
+            <!-- Expérience Professionnelle -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Expérience Professionnelle</h2>
+                <p><strong>Années d'expérience totale :</strong> {{ candidat.get_total_experience_display|default:"Non spécifié" }}</p>
+                {% if candidat.exp1_position or candidat.exp1_company %}
+                    <div class="experience-block">
+                        <h4>Expérience précédente 1</h4>
+                        <p><strong>Intitulé du poste :</strong> {{ candidat.exp1_position|default:"Non spécifié" }}</p>
+                        <p><strong>Entreprise :</strong> {{ candidat.exp1_company|default:"Non spécifié" }}</p>
+                        <p><strong>Période :</strong> {{ candidat.exp1_start|date:"m/Y"|default:"Non spécifié" }} - {{ candidat.exp1_end|date:"m/Y"|default:"Non spécifié" }}</p>
+                        <p><strong>Missions principales :</strong> {{ candidat.exp1_missions|default:"Non spécifié" }}</p>
+                    </div>
+                {% endif %}
+                {% if candidat.exp2_position or candidat.exp2_company %}
+                    <div class="experience-block">
+                        <h4>Expérience précédente 2</h4>
+                        <p><strong>Intitulé du poste :</strong> {{ candidat.exp2_position|default:"Non spécifié" }}</p>
+                        <p><strong>Entreprise :</strong> {{ candidat.exp2_company|default:"Non spécifié" }}</p>
+                        <p><strong>Période :</strong> {{ candidat.exp2_start|date:"m/Y"|default:"Non spécifié" }} - {{ candidat.exp2_end|date:"m/Y"|default:"Non spécifié" }}</p>
+                        <p><strong>Missions principales :</strong> {{ candidat.exp2_missions|default:"Non spécifié" }}</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Compétences -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Compétences</h2>
+                {% if candidat.technical_skill1 %}
+                    <p><strong>Compétence technique 1 :</strong> {{ candidat.technical_skill1 }} ({{ candidat.get_technical_level1_display|default:"Non spécifié" }})</p>
+                {% endif %}
+                {% if candidat.technical_skill2 %}
+                    <p><strong>Compétence technique 2 :</strong> {{ candidat.technical_skill2 }} ({{ candidat.get_technical_level2_display|default:"Non spécifié" }})</p>
+                {% endif %}
+                {% if candidat.technical_skill3 %}
+                    <p><strong>Compétence technique 3 :</strong> {{ candidat.technical_skill3 }} ({{ candidat.get_technical_level3_display|default:"Non spécifié" }})</p>
+                {% endif %}
+                <p><strong>Compétences transversales :</strong> {{ candidat.soft_skills|default:"Non spécifié" }}</p>
+                {% if candidat.language1 %}
+                    <p><strong>Langue 1 :</strong> {{ candidat.language1 }} ({{ candidat.get_language_level1_display|default:"Non spécifié" }})</p>
+                {% endif %}
+                {% if candidat.language2 %}
+                    <p><strong>Langue 2 :</strong> {{ candidat.language2 }} ({{ candidat.get_language_level2_display|default:"Non spécifié" }})</p>
+                {% endif %}
+            </div>
+
+            <!-- Documents et Pièces Jointes -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Documents et Pièces Jointes</h2>
+                <p><strong>Curriculum Vitae (CV) :</strong> 
+                    {% if candidat.cv %}
+                        <a href="{{ candidat.cv.url }}" target="_blank">Télécharger le CV</a>
+                    {% else %}
+                        Non fourni
+                    {% endif %}
+                </p>
+                <p><strong>Portfolio :</strong> 
+                    {% if candidat.portfolio %}
+                        <a href="{{ candidat.portfolio.url }}" target="_blank">Télécharger le Portfolio</a>
+                    {% else %}
+                        Non fourni
+                    {% endif %}
+                </p>
+                <p><strong>Lettre de motivation :</strong> {{ candidat.motivation_letter|default:"Non spécifié" }}</p>
+            </div>
+
+            <!-- Conditions et Disponibilité -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Conditions et Disponibilité</h2>
+                <p><strong>Date de disponibilité :</strong> {{ candidat.availability|date:"d/m/Y"|default:"Non spécifié" }}</p>
+                <p><strong>Mobilité géographique :</strong> {{ candidat.get_mobility_display|default:"Non spécifié" }}</p>
+                <p><strong>Attentes salariales :</strong> {{ candidat.salary_expectations|default:"Non spécifié" }}</p>
+            </div>
+
+            <!-- Consentement -->
+            <div class="section {% if not candidat.is_active %}inactive{% endif %}">
+                <h2>Consentement</h2>
+                <p><strong>Consentement RGPD :</strong> {{ candidat.consent|yesno:"Oui,Non" }}</p>
+            </div>
+
+            <div class="navigation">
+                <a href="{% url 'candidature_list' %}" class="btn btn-primary">Retour à la liste</a>
+                <a href="{% url 'candidature_edit' candidat.pk %}" class="btn btn-edit">Modifier</a>
+                <form method="post" action="{% url 'candidature_toggle_active' candidat.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'candidature_detail' candidat.pk %}">
+                    <button type="submit" class="btn btn-toggle-active {% if not candidat.is_active %}activate{% endif %}" onclick="return confirm('Êtes-vous sûr de vouloir {% if candidat.is_active %}désactiver{% else %}activer{% endif %} ce profil ?');">
+                        {% if candidat.is_active %}Désactiver{% else %}Activer{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

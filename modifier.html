@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier des utilisateurs</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .message {
+            margin-bottom: 30px;
+        }
+
+        .message p {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .message p::before {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .message .success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+
+        .message .success::before {
+            content: '\f058';
+        }
+
+        .message .error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .message .error::before {
+            content: '\f06a';
+        }
+
+        .message .warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+        }
+
+        .message .warning::before {
+            content: '\f071';
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-banner i {
+            font-size: 1.5rem;
+        }
+
+        .info-banner .content {
+            padding: 0;
+        }
+
+        .info-banner h3 {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-banner p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        th {
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f0f0f0;
+            background: white;
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:nth-child(even):hover {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .editable-field {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+            min-width: 150px;
+        }
+
+        .editable-field:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background: #f8f9ff;
+        }
+
+        .editable-field:hover {
+            border-color: #bdc3c7;
+        }
+
+        .editable-field[type="password"] {
+            font-family: 'Courier New', monospace;
+        }
+
+        .user-type-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        .user-type-badge.admin {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .user-type-badge.recruiter {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .user-type-badge.candidate {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .user-type-badge.moderator {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .save-btn::before {
+            content: '\f0c7';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .save-btn:hover {
+            background: linear-gradient(135deg, #229954, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-row {
+            display: contents;
+        }
+
+        .password-field-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #7f8c8d;
+            cursor: pointer;
+            padding: 5px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: #3498db;
+        }
+
+        .field-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        .field-with-icon {
+            position: relative;
+        }
+
+        .field-with-icon .editable-field {
+            padding-left: 40px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        .validation-hint {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .editable-field:focus + .validation-hint {
+            display: block;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .info-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .save-btn {
+                padding: 10px 15px;
+                font-size: 0.8rem;
+                min-width: 100px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+            }
+
+            .editable-field {
+                min-width: 120px;
+                padding: 10px 12px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-validation {
+            position: relative;
+        }
+
+        .field-error {
+            border-color: #e74c3c !important;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1) !important;
+        }
+
+        .field-success {
+            border-color: #27ae60 !important;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1) !important;
+        }
+
+        .loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .loading .save-btn {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            cursor: not-allowed;
+        }
+
+        .loading .save-btn::before {
+            content: '\f110';
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <div class="header">
+            <h1><i class="fas fa-user-edit"></i> Modifier des utilisateurs</h1>
+            <div class="subtitle">Gérez et modifiez les informations des utilisateurs</div>
+        </div>
+        
+        <div class="content">
+            <!-- Affichage des messages -->
+            {% if messages %}
+            <div class="message">
+                {% for message in messages %}
+                <p{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Bannière d'information -->
+            <div class="info-banner">
+                <i class="fas fa-info-circle"></i>
+                <div class="content">
+                    <h3>Instructions de modification</h3>
+                    <p>Modifiez les champs nécessaires et cliquez sur "Enregistrer" pour chaque utilisateur. Les mots de passe sont optionnels et ne seront changés que s'ils sont renseignés.</p>
+                </div>
+            </div>
+
+            <!-- Tableau des utilisateurs -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> Nom</th>
+                            <th><i class="fas fa-envelope"></i> Email</th>
+                            <th><i class="fas fa-shield-alt"></i> Type d'utilisateur</th>
+                            <th><i class="fas fa-phone"></i> Téléphone</th>
+                            <th><i class="fas fa-key"></i> Nouveau mot de passe</th>
+                            <th><i class="fas fa-check-circle"></i> Confirmer mot de passe</th>
+                            <th><i class="fas fa-save"></i> Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr class="form-row">
+                            <form method="POST" action="{% url 'modifier' %}" class="user-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="user_id" value="{{ user.id }}">
+                                <td>
+                                    <div class="field-with-icon">
+                                        <i class="fas fa-user field-icon"></i>
+                                        <input type="text" name="last_name" value="{{ user.last_name }}" 
+                                               class="editable-field" required 
+                                               placeholder="Nom de l'utilisateur">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="field-with-icon">
+                                        <i class="fas fa-envelope field-icon"></i>
+                                        <input type="email" name="email" value="{{ user.email }}" 
+                                               class="editable-field" required 
+                                               placeholder="adresse@email.com">
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="user-type-badge {{ user.user_type|lower }}">
+                                        {{ user.user_type|title }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="field-with-icon">
+                                        <i class="fas fa-phone field-icon"></i>
+                                        <input type="tel" name="phone" value="{{ user.phone|default_if_none:'' }}" 
+                                               class="editable-field" 
+                                               placeholder="+33 1 23 45 67 89">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="password-field-container field-with-icon">
+                                        <i class="fas fa-lock field-icon"></i>
+                                        <input type="password" name="password" class="editable-field password-field" 
+                                               placeholder="Nouveau mot de passe (optionnel)" 
+                                               autocomplete="new-password">
+                                        <button type="button" class="password-toggle" onclick="togglePassword(this)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="validation-hint">
+                                        <i class="fas fa-info-circle"></i> Laissez vide pour conserver le mot de passe actuel
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="password-field-container field-with-icon">
+                                        <i class="fas fa-lock field-icon"></i>
+                                        <input type="password" name="confirm_password" class="editable-field password-field" 
+                                               placeholder="Confirmer mot de passe" 
+                                               autocomplete="new-password">
+                                        <button type="button" class="password-toggle" onclick="togglePassword(this)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button type="submit" class="save-btn" onclick="handleFormSubmit(this)">
+                                        Enregistrer
+                                    </button>
+                                </td>
+                            </form>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <i class="fas fa-users"></i>
+                                <h3>Aucun utilisateur trouvé</h3>
+                                <p>Il n'y a actuellement aucun utilisateur à modifier dans le système.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour basculer la visibilité des mots de passe
+        function togglePassword(button) {
+            const passwordField = button.parentNode.querySelector('.password-field');
+            const icon = button.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                passwordField.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        // Validation en temps réel des mots de passe
+        document.querySelectorAll('input[name="password"]').forEach(passwordInput => {
+            const confirmInput = passwordInput.closest('form').querySelector('input[name="confirm_password"]');
+            
+            function validatePasswords() {
+                const password = passwordInput.value;
+                const confirm = confirmInput.value;
+                
+                if (password && confirm) {
+                    if (password === confirm) {
+                        passwordInput.classList.remove('field-error');
+                        passwordInput.classList.add('field-success');
+                        confirmInput.classList.remove('field-error');
+                        confirmInput.classList.add('field-success');
+                    } else {
+                        passwordInput.classList.add('field-error');
+                        passwordInput.classList.remove('field-success');
+                        confirmInput.classList.add('field-error');
+                        confirmInput.classList.remove('field-success');
+                    }
+                } else {
+                    passwordInput.classList.remove('field-error', 'field-success');
+                    confirmInput.classList.remove('field-error', 'field-success');
+                }
+            }
+            
+            passwordInput.addEventListener('input', validatePasswords);
+            confirmInput.addEventListener('input', validatePasswords);
+        });
+
+        // Gestion de la soumission du formulaire
+        function handleFormSubmit(button) {
+            const form = button.closest('form');
+            const password = form.querySelector('input[name="password"]').value;
+            const confirm = form.querySelector('input[name="confirm_password"]').value;
+            const userName = form.querySelector('input[name="last_name"]').value;
+            
+            // Vérification des mots de passe
+            if (password && confirm && password !== confirm) {
+                alert('Les mots de passe ne correspondent pas !');
+                return false;
+            }
+            
+            // Confirmation de modification
+            if (!confirm(`Êtes-vous sûr de vouloir modifier les informations de "${userName}" ?`)) {
+                return false;
+            }
+            
+            // Animation de chargement
+            const row = button.closest('tr');
+            row.classList.add('loading');
+            
+            // Désactiver le bouton pendant la soumission
+            button.disabled = true;
+            
+            return true;
+        }
+
+        // Validation des emails en temps réel
+        document.querySelectorAll('input[type="email"]').forEach(emailInput => {
+            emailInput.addEventListener('blur', function() {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (this.value && !emailRegex.test(this.value)) {
+                    this.classList.add('field-error');
+                    this.classList.remove('field-success');
+                } else if (this.value) {
+                    this.classList.remove('field-error');
+                    this.classList.add('field-success');
+                } else {
+                    this.classList.remove('field-error', 'field-success');
+                }
+            });
+        });
+
+        // Animation d'apparition des lignes
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.animation = 'fadeIn 0.6s ease-out forwards';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('tbody tr').forEach(row => {
+            observer.observe(row);
+        });
+
+        // Sauvegarde automatique des modifications (optionnel)
+        let saveTimeout;
+        document.querySelectorAll('.editable-field').forEach(field => {
+            field.addEventListener('input', function() {
+                clearTimeout(saveTimeout);
+                this.style.borderColor = '#f39c12';
+                
+                saveTimeout = setTimeout(() => {
+                    this.style.borderColor = '';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

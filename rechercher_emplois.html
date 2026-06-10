@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche d'Offres d'Emploi - JobNet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            padding: 48px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            font-size: 3.2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 50%, #581c87 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .brand-name {
+            font-size: 1.1em;
+            color: #3b82f6;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .search-form {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 48px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 2px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(226, 232, 240, 0.8);
+            border-radius: 12px;
+            font-size: 16px;
+            background: #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #374151;
+            font-weight: 500;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 
+                0 0 0 4px rgba(59, 130, 246, 0.1),
+                0 2px 4px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        input[type="text"]::placeholder {
+            color: #9ca3af;
+            font-weight: 400;
+        }
+
+        .search-button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 16px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 
+                0 4px 12px rgba(59, 130, 246, 0.4),
+                0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .search-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 20px rgba(59, 130, 246, 0.5),
+                0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-button:hover::before {
+            left: 100%;
+        }
+
+        .search-button:active {
+            transform: translateY(-1px);
+        }
+
+        .results {
+            margin-top: 16px;
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .results-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .results-count {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .job-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.05),
+                0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.1),
+                0 4px 8px rgba(0, 0, 0, 0.06);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .job-card h3 {
+            color: #1e293b;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .job-id {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: #3b82f6;
+            font-size: 0.8em;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .job-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .job-detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .job-detail-icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            flex-shrink: 0;
+        }
+
+        .job-detail strong {
+            color: #374151;
+            font-weight: 600;
+            min-width: 100px;
+        }
+
+        .job-detail-value {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .no-results-icon {
+            font-size: 4em;
+            margin-bottom: 24px;
+            opacity: 0.3;
+        }
+
+        .no-results h3 {
+            font-size: 1.8em;
+            color: #475569;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .no-results p {
+            font-size: 1.2em;
+            color: #64748b;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 32px 24px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 2.4em;
+            }
+
+            .search-form {
+                padding: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .job-info {
+                grid-template-columns: 1fr;
+            }
+
+            .search-button {
+                width: 100%;
+                padding: 16px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .job-card {
+                padding: 24px;
+            }
+
+            .job-detail {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .job-detail strong {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Recherche d'Emploi</h1>
+            <p class="subtitle">Trouvez l'opportunité parfaite pour votre carrière</p>
+            <p class="brand-name">JOBNET</p>
+        </div>
+
+        <form class="search-form" action="{% url 'rechercher_emplois' %}" method="GET">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="contract_type">Type de Contrat</label>
+                    <select id="contract_type" name="contract_type">
+                        <option value="">Tous les types</option>
+                        <option value="CDI" {% if form.contract_type.value == 'CDI' %}selected{% endif %}>CDI</option>
+                        <option value="CDD" {% if form.contract_type.value == 'CDD' %}selected{% endif %}>CDD</option>
+                        <option value="Stage" {% if form.contract_type.value == 'Stage' %}selected{% endif %}>Stage</option>
+                        <option value="Alternance" {% if form.contract_type.value == 'Alternance' %}selected{% endif %}>Alternance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Localisation</label>
+                    <input type="text" id="location" name="location" placeholder="Paris, Lyon, Marseille..." value="{{ form.location.value|default_if_none:'' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="sector">Secteur d'Activité</label>
+                    <select id="sector" name="sector">
+                        <option value="">Tous les secteurs</option>
+                        <option value="Informatique" {% if form.sector.value == 'Informatique' %}selected{% endif %}>Informatique</option>
+                        <option value="Finance" {% if form.sector.value == 'Finance' %}selected{% endif %}>Finance</option>
+                        <option value="Santé" {% if form.sector.value == 'Santé' %}selected{% endif %}>Santé</option>
+                        <option value="Éducation" {% if form.sector.value == 'Éducation' %}selected{% endif %}>Éducation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="education">Niveau d'Éducation</label>
+                    <select id="education" name="education">
+                        <option value="">Tous les niveaux</option>
+                        <option value="Bac" {% if form.education.value == 'Bac' %}selected{% endif %}>Bac</option>
+                        <option value="Bac+2" {% if form.education.value == 'Bac+2' %}selected{% endif %}>Bac+2</option>
+                        <option value="Bac+3" {% if form.education.value == 'Bac+3' %}selected{% endif %}>Bac+3</option>
+                        <option value="Bac+5" {% if form.education.value == 'Bac+5' %}selected{% endif %}>Bac+5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Salaire Minimum</label>
+                    <input type="text" id="salary" name="salary" placeholder="35 000 €, 50 000 €..." value="{{ form.salary.value|default_if_none:'' }}">
+                </div>
+            </div>
+
+            <div class="search-button-container">
+                <button type="submit" class="search-button">Rechercher des offres</button>
+            </div>
+        </form>
+
+        <div class="results">
+            {% if offres %}
+                <div class="results-header">
+                    <h2 class="results-title">Résultats de recherche</h2>
+                    <span class="results-count">{{ offres|length }} offre{{ offres|length|pluralize }}</span>
+                </div>
+                
+                {% for offre in offres %}
+                    <div class="job-card">
+                        <h3>
+                            Opportunité Professionnelle
+                            <span class="job-id">#{{ offre.id }}</span>
+                        </h3>
+                        <div class="job-info">
+                            <div class="job-detail">
+                                <div class="job-detail-icon"></div>
+                                <strong>Contrat :</strong>
+                                <span class="job-detail-value">{{ offre.contract_type|default:"Non spécifié" }}</span>
+                            </div>
+                            <div class="job-detail">
+                                <div class="job-detail-icon"></div>
+                                <strong>Lieu :</strong>
+                                <span class="job-detail-value">{{ offre.location|default:"Non spécifié" }}</span>
+                            </div>
+                            <div class="job-detail">
+                                <div class="job-detail-icon"></div>
+                                <strong>Secteur :</strong>
+                                <span class="job-detail-value">{{ offre.sector|default:"Non spécifié" }}</span>
+                            </div>
+                            <div class="job-detail">
+                                <div class="job-detail-icon"></div>
+                                <strong>Formation :</strong>
+                                <span class="job-detail-value">{{ offre.education|default:"Non spécifié" }}</span>
+                            </div>
+                            <div class="job-detail">
+                                <div class="job-detail-icon"></div>
+                                <strong>Salaire :</strong>
+                                <span class="job-detail-value">
+                                    {% if offre.salary %}{{ offre.salary }} €{% else %}Non spécifié{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-results">
+                    <div class="no-results-icon">🔍</div>
+                    <h3>Aucun résultat trouvé</h3>
+                    <p>Aucune offre d'emploi ne correspond à vos critères de recherche.<br>
+                    Essayez de modifier vos filtres pour élargir votre recherche.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

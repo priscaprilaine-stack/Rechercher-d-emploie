@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidature en ligne</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            margin-bottom: 12px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-container {
+            padding: 45px;
+        }
+
+        .form-sections {
+            display: grid;
+            gap: 35px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4facfe;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2::before {
+            content: "●";
+            color: #4facfe;
+            font-size: 1.2em;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 22px;
+        }
+
+        .form-grid.two-cols {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-grid.three-cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.98em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 18px;
+            border: 2px solid #e8f4fd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: #fafcff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.15);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 14px 18px;
+            border: 2px dashed #4facfe;
+            border-radius: 10px;
+            text-align: center;
+            background: #f8fcff;
+            color: #4facfe;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover .file-upload-label {
+            background: #e8f4fd;
+            border-color: #2a5298;
+        }
+
+        .skill-level {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .skill-level input[type="text"] {
+            flex: 1;
+        }
+
+        .skill-level select {
+            width: 140px;
+        }
+
+        .experience-block {
+            border: 2px solid #e8f4fd;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: #fafcff;
+        }
+
+        .experience-block h4 {
+            color: #1e3c72;
+            margin-bottom: 18px;
+            font-size: 1.1em;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #4facfe;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e8f4fd;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            width: 40%;
+            transition: width 0.3s ease;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 45px;
+            padding-top: 35px;
+            border-top: 2px solid #e8f4fd;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(79, 172, 254, 0.4);
+        }
+
+        .consent-text {
+            font-size: 0.9em;
+            color: #5a6c7d;
+            line-height: 1.5;
+            margin-left: 8px;
+        }
+
+        .errorlist {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid.two-cols,
+            .form-grid.three-cols {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                margin: 10px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .header {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Candidature en ligne</h1>
+            <p>Complétez votre profil pour postuler</p>
+        </div>
+
+        <div class="form-container">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form id="applicationForm" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-sections">
+                    <!-- Section 1: Informations personnelles -->
+                    <div class="section">
+                        <h2>Informations Personnelles</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.full_name.id_for_label }}">Nom complet <span class="required">*</span></label>
+                                {{ form.full_name }}
+                                {{ form.full_name.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.email.id_for_label }}">Adresse e-mail <span class="required">*</span></label>
+                                {{ form.email }}
+                                {{ form.email.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.phone.id_for_label }}">Numéro de téléphone <span class="required">*</span></label>
+                                {{ form.phone }}
+                                {{ form.phone.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.address.id_for_label }}">Adresse postale <span class="required">*</span></label>
+                                {{ form.address }}
+                                {{ form.address.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Informations sur la candidature -->
+                    <div class="section">
+                        <h2>Informations sur la Candidature</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.job_title.id_for_label }}">Intitulé du poste <span class="required">*</span></label>
+                                {{ form.job_title }}
+                                {{ form.job_title.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.job_reference.id_for_label }}">Référence de l'offre</label>
+                                {{ form.job_reference }}
+                                {{ form.job_reference.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Formation et qualifications -->
+                    <div class="section">
+                        <h2>Formation et Qualifications</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.education_level.id_for_label }}">Niveau d'études <span class="required">*</span></label>
+                                {{ form.education_level }}
+                                {{ form.education_level.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.main_diploma.id_for_label }}">Diplôme principal</label>
+                                {{ form.main_diploma }}
+                                {{ form.main_diploma.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.institution.id_for_label }}">Établissement</label>
+                                {{ form.institution }}
+                                {{ form.institution.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.graduation_year.id_for_label }}">Année d'obtention</label>
+                                {{ form.graduation_year }}
+                                {{ form.graduation_year.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.certifications.id_for_label }}">Certifications</label>
+                                {{ form.certifications }}
+                                {{ form.certifications.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Expérience professionnelle -->
+                    <div class="section">
+                        <h2>Expérience Professionnelle</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="{{ form.total_experience.id_for_label }}">Années d'expérience totale</label>
+                                {{ form.total_experience }}
+                                {{ form.total_experience.errors }}
+                            </div>
+                            
+                            <div class="experience-block">
+                                <h4>Expérience précédente 1</h4>
+                                <div class="form-grid two-cols">
+                                    <div class="form-group">
+                                        <label for="{{ form.exp1_position.id_for_label }}">Intitulé du poste</label>
+                                        {{ form.exp1_position }}
+                                        {{ form.exp1_position.errors }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="{{ form.exp1_company.id_for_label }}">Nom de l'entreprise</label>
+                                        {{ form.exp1_company }}
+                                        {{ form.exp1_company.errors }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="{{ form.exp1_start.id_for_label }}">Date de début</label>
+                                        {{ form.exp1_start }}
+                                        {{ form.exp1_start.errors }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="{{ form.exp1_end.id_for_label }}">Date de fin</label>
+                                        {{ form.exp1_end }}
+                                        {{ form.exp1_end.errors }}
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label for="{{ form.exp1_missions.id_for_label }}">Missions principales</label>
+                                        {{ form.exp1_missions }}
+                                        {{ form.exp1_missions.errors }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="experience-block">
+                                <h4>Expérience précédente 2 (optionnel)</h4>
+                                <div class="form-grid two-cols">
+                                    <div class="form-group">
+                                        <label for="{{ form.exp2_position.id_for_label }}">Intitulé du poste</label>
+                                        {{ form.exp2_position }}
+                                        {{ form.exp2_position.errors }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="{{ form.exp2_company.id_for_label }}">Nom de l'entreprise</label>
+                                        {{ form.exp2_company }}
+                                        {{ form.exp2_company.errors }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="{{ form.exp2_start.id_for_label }}">Date de début</label>
+                                        {{ form.exp2_start }}
+                                        {{ form.exp2_start.errors }}
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="{{ form.exp2_end.id_for_label }}">Date de fin</label>
+                                        {{ form.exp2_end }}
+                                        {{ form.exp2_end.errors }}
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label for="{{ form.exp2_missions.id_for_label }}">Missions principales</label>
+                                        {{ form.exp2_missions }}
+                                        {{ form.exp2_missions.errors }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Compétences -->
+                    <div class="section">
+                        <h2>Compétences</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="{{ form.technical_skill1.id_for_label }}">Compétence technique 1</label>
+                                <div class="skill-level">
+                                    {{ form.technical_skill1 }}
+                                    {{ form.technical_level1 }}
+                                </div>
+                                {{ form.technical_skill1.errors }}
+                                {{ form.technical_level1.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.technical_skill2.id_for_label }}">Compétence technique 2</label>
+                                <div class="skill-level">
+                                    {{ form.technical_skill2 }}
+                                    {{ form.technical_level2 }}
+                                </div>
+                                {{ form.technical_skill2.errors }}
+                                {{ form.technical_level2.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.technical_skill3.id_for_label }}">Compétence technique 3</label>
+                                <div class="skill-level">
+                                    {{ form.technical_skill3 }}
+                                    {{ form.technical_level3 }}
+                                </div>
+                                {{ form.technical_skill3.errors }}
+                                {{ form.technical_level3.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.soft_skills.id_for_label }}">Compétences transversales</label>
+                                {{ form.soft_skills }}
+                                {{ form.soft_skills.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.language1.id_for_label }}">Langue 1</label>
+                                <div class="skill-level">
+                                    {{ form.language1 }}
+                                    {{ form.language_level1 }}
+                                </div>
+                                {{ form.language1.errors }}
+                                {{ form.language_level1.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.language2.id_for_label }}">Langue 2</label>
+                                <div class="skill-level">
+                                    {{ form.language2 }}
+                                    {{ form.language_level2 }}
+                                </div>
+                                {{ form.language2.errors }}
+                                {{ form.language_level2.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Documents et pièces jointes -->
+                    <div class="section">
+                        <h2>Documents et Pièces Jointes</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.cv.id_for_label }}">Curriculum Vitae (CV) <span class="required">*</span></label>
+                                <div class="file-upload">
+                                    {{ form.cv }}
+                                    <label for="{{ form.cv.id_for_label }}" class="file-upload-label">
+                                        📄 Choisir un fichier CV (PDF, Word)
+                                    </label>
+                                </div>
+                                {{ form.cv.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.portfolio.id_for_label }}">Portfolio (optionnel)</label>
+                                <div class="file-upload">
+                                    {{ form.portfolio }}
+                                    <label for="{{ form.portfolio.id_for_label }}" class="file-upload-label">
+                                        🎨 Choisir un fichier Portfolio
+                                    </label>
+                                </div>
+                                {{ form.portfolio.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.motivation_letter.id_for_label }}">Lettre de motivation</label>
+                                {{ form.motivation_letter }}
+                                {{ form.motivation_letter.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 7: Conditions et disponibilité -->
+                    <div class="section">
+                        <h2>Conditions et Disponibilité</h2>
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="{{ form.availability.id_for_label }}">Date de disponibilité</label>
+                                {{ form.availability }}
+                                {{ form.availability.errors }}
+                            </div>
+                            <div class="form-group">
+                                <label for="{{ form.mobility.id_for_label }}">Mobilité géographique</label>
+                                {{ form.mobility }}
+                                {{ form.mobility.errors }}
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="{{ form.salary_expectations.id_for_label }}">Attentes salariales (optionnel)</label>
+                                {{ form.salary_expectations }}
+                                {{ form.salary_expectations.errors }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 8: Consentement -->
+                    <div class="section">
+                        <h2>Consentement et Validation</h2>
+                        <div class="checkbox-group">
+                            {{ form.consent }}
+                            <label for="{{ form.consent.id_for_label }}" class="consent-text">
+                                <span class="required">*</span> J'accepte que mes données personnelles soient traitées dans le cadre de ma candidature, conformément au RGPD. Ces informations seront utilisées uniquement pour le processus de recrutement et ne seront pas transmises à des tiers sans mon consentement.
+                            </label>
+                            {{ form.consent.errors }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button type="submit" class="btn btn-primary">Envoyer ma candidature</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
